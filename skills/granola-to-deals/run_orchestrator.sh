@@ -7,7 +7,7 @@ LOG_FILE="$LOG_DIR/deal-docs-ingestion.log"
 RUNS_FILE="$LOG_DIR/deal-docs-ingestion.jsonl"
 STATUS_FILE="$LOG_DIR/deal-docs-ingestion.status.json"
 MAX_LOG_BYTES=$((5 * 1024 * 1024))
-ALERT_DISCORD_TARGET="${GRANOLA_ALERT_DISCORD_TARGET:-channel:1480676983041167541}"
+ALERT_DISCORD_TARGET="${GRANOLA_ALERT_DISCORD_TARGET:-channel:example}"
 ALERT_EMAIL_TO="${GRANOLA_ALERT_EMAIL_TO:-trey.harnden@folloze.com}"
 ALERT_EMAIL_FROM="${GRANOLA_ALERT_EMAIL_FROM:-mason@elevationengine.co}"
 
@@ -106,7 +106,7 @@ discord_cmd = [
     "--channel",
     "discord",
     "--target",
-    os.getenv("GRANOLA_ALERT_DISCORD_TARGET", "channel:1480676983041167541"),
+    os.getenv("GRANOLA_ALERT_DISCORD_TARGET", "channel:example"),
     "--message",
     body[:1900],
 ]

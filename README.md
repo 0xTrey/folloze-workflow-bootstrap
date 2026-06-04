@@ -91,7 +91,7 @@ Current runtime behavior for the meeting-sync stack:
   - `~/.openclaw/logs/deal-docs-ingestion.jsonl`
   - `~/.openclaw/logs/deal-index-health.status.json`
 - Failures raise local macOS notifications and remote watchdog alerts:
-  - Mason Discord: `channel:1480676983041167541`
+  - Mason Discord: set `GRANOLA_ALERT_DISCORD_TARGET` locally, for example `channel:example`
   - Email to `trey.harnden@folloze.com` from `mason@elevationengine.co`
 
 Optional alert overrides:

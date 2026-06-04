@@ -172,7 +172,7 @@ for json_file in deals_dir.glob("*.json"):
 The wrapper path raises:
 
 - local macOS notifications
-- a Mason Discord alert to `channel:1480676983041167541`
+- a Mason Discord alert to the local `GRANOLA_ALERT_DISCORD_TARGET` value
 - an email to `trey.harnden@folloze.com` from `mason@elevationengine.co`
 
 Optional overrides:
