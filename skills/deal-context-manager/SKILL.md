@@ -74,7 +74,7 @@ if deal:
     print(f"Folder: {deal.folder_path}")
 
 # Find by email
-deal = manager.get_deal_by_email("john@amazon.com")
+deal = manager.get_deal_by_email("john@example.com")
 
 # Get all deals
 deals = manager.list_deals()
