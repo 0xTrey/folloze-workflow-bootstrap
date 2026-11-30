@@ -68,6 +68,22 @@ DEFAULT_CONFIG = {
 log = logging.getLogger("granola-email-drafter")
 
 
+def _write_private_text(path: Path, text: str) -> None:
+    """Write a credential with restrictive permissions regardless of umask."""
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    os.chmod(path.parent, 0o700)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+    fd = os.open(path, flags, 0o600)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            fd = -1
+            handle.write(text)
+    finally:
+        if fd != -1:
+            os.close(fd)
+    os.chmod(path, 0o600)
+
+
 def setup_logging(verbose: bool = False):
     level = logging.DEBUG if verbose else logging.INFO
     log.setLevel(level)
@@ -419,7 +435,7 @@ def _load_google_creds(token_path: Path):
     creds = Credentials.from_authorized_user_file(str(token_path))
     if creds.expired and creds.refresh_token:
         creds.refresh(Request())
-        token_path.write_text(creds.to_json())
+        _write_private_text(token_path, creds.to_json())
 
     scopes = list(creds.scopes or [])
     if not _has_compose_scope(scopes):
@@ -473,11 +489,12 @@ def run_auth(token_path: Path, credentials_path: Path):
         raise FileNotFoundError(
             f"credentials.json not found at {credentials_path}"
         )
-    token_path.parent.mkdir(parents=True, exist_ok=True)
+    token_path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    os.chmod(token_path.parent, 0o700)
 
     flow = InstalledAppFlow.from_client_secrets_file(str(credentials_path), REQUIRED_SCOPES)
     creds = flow.run_local_server(port=0)
-    token_path.write_text(creds.to_json())
+    _write_private_text(token_path, creds.to_json())
 
     scope_count = len(creds.scopes or [])
     log.info("OAuth complete. Saved token to %s (%d scopes)", token_path, scope_count)
