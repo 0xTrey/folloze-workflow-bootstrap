@@ -20,6 +20,10 @@ def test_private_writer_ignores_permissive_umask():
             module._write_private_text(token, "synthetic")
             assert stat.S_IMODE(token.stat().st_mode) == 0o600
             assert stat.S_IMODE(token.parent.stat().st_mode) == 0o700
+            token.chmod(0o644)
+            module._write_private_text(token, "synthetic-existing-file")
+            assert stat.S_IMODE(token.stat().st_mode) == 0o600
+            assert token.read_text() == "synthetic-existing-file"
     finally:
         os.umask(previous)
 

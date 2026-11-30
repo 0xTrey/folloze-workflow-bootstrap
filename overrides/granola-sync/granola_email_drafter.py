@@ -72,6 +72,8 @@ def _write_private_text(path: Path, text: str) -> None:
     """Write a credential with restrictive permissions regardless of umask."""
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     os.chmod(path.parent, 0o700)
+    if path.exists():
+        os.chmod(path, 0o600)
     flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
     fd = os.open(path, flags, 0o600)
     try:
